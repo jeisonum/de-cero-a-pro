@@ -64,7 +64,7 @@ const day=(p,dt)=>{const k=p/5,i=Math.min(1,k|0),f=k-i,a=DAY[i],b=DAY[i+1];map.f
 let hero=new T.Group(),hero2=new T.Group(),pos=0,goal=0,face=0,sel=0,tgt=V(0,0,0),pan=V(0,0,0),zoom=1,mode='title',W=1,H=1;
 const bitM=M.bit();bitM.scale.setScalar(.8);map.add(bitM);
 const st=new T.Scene(),bitS=M.bit();
-const look=(skin,ap)=>{map.remove(hero);st.remove(hero2);hero=M.chef(skin,ap);hero2=M.chef(skin,ap);hero.scale.setScalar(1.05);map.add(hero);st.add(hero2);hero2.visible=false};
+const look=(skin,ap,fem)=>{map.remove(hero);st.remove(hero2);hero=M.chef(skin,ap,fem);hero2=M.chef(skin,ap,fem);hero.scale.setScalar(1.05);map.add(hero);st.add(hero2);hero2.visible=false};
 const sync=(done,opn,news)=>{tws=tws.filter(t=>!t.map);bl.forEach((o,i)=>{paint(o,opn(i));flags[i].visible=!!done(i);o.scale.setScalar(i===news?.01:1);if(i===news)tw(900,t=>{o.scale.setScalar(Math.max(.01,back(t)))},null,500).map=1});let far=0;for(let i=0;i<N;i++)if(opn(i))far=i;for(let i=0;i<TL_;i++)tiles.setColorAt(i,new T.Color(tT[i]<=far+.02?'#ffd668':'#e8dfcb'));tiles.instanceColor.needsUpdate=true};
 const select=(i,walk,snap)=>{sel=i;pan.set(0,0,0);if(walk)goal=i;if(snap&&walk)pos=i};
 
@@ -144,6 +144,7 @@ const bye=()=>{if(bs){bossBusy=true;tw(900,t=>{bs.rotation.y+=.38;bs.scale.multi
 /* ---------- Miniaturas del álbum ---------- */
 const thumbs=(keys,cb)=>{const s=new T.Scene();s.environment=env;light(s,6,256).castShadow=false;const c=new T.PerspectiveCamera(30,1,.1,40);c.position.set(0,2.2,6.2);c.lookAt(0,1.1,0);R.setPixelRatio(1);R.setSize(200,200,false);s.background=null;keys.forEach(k=>{const o=M.fit(k.startsWith('jefe')?M.boss(+k.slice(4),LEVELS[+k.slice(4)].col):M.make(M.P[k]),2.2);o.rotation.y=-.45;s.add(o);R.render(s,c);cb(k,R.domElement);s.remove(o)});size()};
 
+const portrait=(skin,ap,fem,cb)=>{const s=new T.Scene();s.environment=env;light(s,6,512);const c=new T.PerspectiveCamera(26,1,.1,40);c.position.set(0,1.75,5.9);c.lookAt(0,1.24,0);const o=M.chef(skin,ap,fem);o.rotation.y=.3;o.userData.arms[1].rotation.z=2.45;s.add(o);R.setRenderTarget(null);R.setPixelRatio(1);R.setSize(320,320,false);R.render(s,c);cb(R.domElement);size()};
 /* ---------- Bucle ---------- */
 const size=()=>{W=el.clientWidth||1;H=el.clientHeight||1;R.setPixelRatio(dpr);R.setSize(W,H,false);[mc,sc].forEach(c=>{c.aspect=W/H;c.updateProjectionMatrix()})};
 const ro=new ResizeObserver(size);ro.observe(el);
@@ -191,5 +192,5 @@ cv.addEventListener('click',e=>{if(mode!=='stage'||!pickS||moved>8)return;const 
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('wheel',e=>{if(mode!=='map')return;e.preventDefault();zoom=Math.min(2.1,Math.max(.6,zoom*(1+Math.sign(e.deltaY)*.09)))},{passive:false});
 size();requestAnimationFrame(frame);
-return {look,sync,select,stage,ball,drop,cheer,hit,bye,confetti,cake,thumbs,plank:i=>addPlank(i,1),pick:f=>onPick=f,pickStage:f=>onS=f,seal:()=>doSeal(),stopSeal,wire,time:i=>goT=i,catchBug,app:f=>{f(ap.c.getContext('2d'),560,1052);ap.t.needsUpdate=true},bill:f=>{f(bs1.c.getContext('2d'),680,440);bs1.t.needsUpdate=true},real:1,gfx:m=>{auto=m===0;Q=m===2?0:2;dpr=m===2?1:Math.min(DPR,m===1||innerWidth>=800?2:1.6);fr=slow=warmup=0;size()},mode:m=>{if(m==='map'&&mode!=='map'&&mode!=='title')first=true;if(m==='stage'&&mode!=='stage')step2=1;mode=m;size()},R};
+return {look,sync,select,stage,ball,drop,cheer,hit,bye,confetti,cake,thumbs,plank:i=>addPlank(i,1),pick:f=>onPick=f,pickStage:f=>onS=f,seal:()=>doSeal(),stopSeal,wire,time:i=>goT=i,catchBug,app:f=>{f(ap.c.getContext('2d'),560,1052);ap.t.needsUpdate=true},bill:f=>{f(bs1.c.getContext('2d'),680,440);bs1.t.needsUpdate=true},real:1,portrait,gfx:m=>{auto=m===0;Q=m===2?0:2;dpr=m===2?1:Math.min(DPR,m===1||innerWidth>=800?2:1.6);fr=slow=warmup=0;size()},mode:m=>{if(m==='map'&&mode!=='map'&&mode!=='title')first=true;if(m==='stage'&&mode!=='stage')step2=1;mode=m;size()},R};
 };

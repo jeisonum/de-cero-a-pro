@@ -23,17 +23,18 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;min-heigh
 #title h1{font-size:clamp(56px,11vw,118px);line-height:.92;color:#fff;-webkit-text-stroke:clamp(8px,1.4vw,14px) var(--ink);paint-order:stroke fill;filter:drop-shadow(0 8px 0 var(--ink))}
 #title p{font-weight:900;font-size:17px;line-height:1.35;max-width:46ch}
 .menu{background:#fff;border-radius:26px;padding:16px 20px 22px;display:grid;gap:12px;justify-items:center;width:min(540px,100%);box-shadow:0 8px 0 #1d254326}
+.crea{display:flex;gap:18px;align-items:center;justify-content:center;width:100%}.crea canvas{width:clamp(108px,30vw,176px);height:auto;flex:none;background:#d9f3fb;border-radius:22px}.crea>div{flex:1}.crea label,.sw b{display:block;width:100%;text-align:left;font-weight:900;font-size:15px;line-height:1.2}.crea input{width:100%;min-height:44px;border:2px solid #8a96b6;border-radius:12px;padding:6px 12px;margin:9px 0 12px;background:#fff}.crea .sw{display:grid;gap:9px}.crea .sw div{flex-wrap:wrap;gap:8px 10px}.crea .gen button{width:auto;border-radius:12px;padding:6px 16px;border:0;background:#fff}.crea .gen [aria-pressed=true]{background:#fff3cf;box-shadow:0 0 0 3px var(--ink)}#title{overflow-y:auto}@media(max-width:420px){.crea{gap:12px}.crea .sw div{gap:7px}.crea .sw button{width:36px;min-height:40px}.crea .sw button[style]{min-height:36px}.crea .gen button{width:auto;padding:6px 11px}}
 .sw{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center}.sw div{display:flex;gap:8px;align-items:center}
 .sw button{width:44px;min-height:44px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px var(--line)}.sw [aria-pressed=true]{box-shadow:0 0 0 4px var(--ink)}
 </style></head><body>
 <div id="world"></div>
 <main id="title"><h1>De cero a pro</h1>
-<div class="menu"><p>Aprende a crear apps con IA recorriendo la isla y venciendo a los bugs. Elige tu personaje:</p><div class="sw" id="sw"></div><button class="go" id="play0" data-a="start" disabled>Cargando la isla…</button><button class="calm" data-a="gfx" id="gf">Gráficos: automáticos</button></div></main>
+<div class="menu"><p>Aprende a crear apps con IA recorriendo la isla y venciendo a los bugs.</p><div class="crea"><canvas id="yo" width="320" height="320" role="img" aria-label="Así se ve tu personaje"></canvas><div><label for="nick">Nombre de tu personaje</label><input id="nick" maxlength="20" autocomplete="off" placeholder="Escribe un nombre"><div class="sw" id="sw"></div></div></div><button class="go" id="play0" data-a="start" disabled>Cargando la isla…</button><button class="calm" data-a="gfx" id="gf">Gráficos: automáticos</button></div></main>
 
 <style>
 #hud{position:fixed;inset:0;pointer-events:none}#hud>*{pointer-events:auto}
 .tb{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:10px;align-items:center;pointer-events:none!important}.tb>*{pointer-events:auto}
-.me{background:#fff;border-radius:18px;padding:8px 16px 10px;flex:0 1 290px;line-height:1.25;box-shadow:0 4px 0 #1d254326}.me span{font-size:14px;color:var(--mut);font-weight:700}
+.me{background:#fff;border-radius:18px;padding:8px 16px 10px;flex:0 1 290px;line-height:1.25;box-shadow:0 4px 0 #1d254326}.me b{overflow-wrap:anywhere}.me span{font-size:14px;color:var(--mut);font-weight:700}
 .bar{height:12px;border-radius:9px;background:#e4e8f1;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;border-radius:9px;background:var(--yel);box-shadow:inset 0 -4px #e0a020;transition:width .5s}
 .tb button{flex:none;background:#fff;padding:8px 16px;box-shadow:0 4px 0 #1d254326}.sp{flex:1}
 #pins{pointer-events:none!important}.pin{position:absolute;left:0;top:0;width:46px;min-height:46px;height:46px;border-radius:50%;background:#fff;border:4px solid var(--ink);font:20px/1 "Lilita One",sans-serif;pointer-events:auto;padding:0;visibility:hidden}
@@ -86,7 +87,7 @@ body.pl #world{right:min(54%,680px)}
 .big{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.big .stars svg{width:54px;height:54px}.big b{font-size:22px}
 .dip{border:4px solid var(--yel);border-radius:22px;padding:22px;text-align:center}.dip strong{display:block;font:clamp(28px,5vw,42px)/1.1 "Lilita One",sans-serif;margin:8px 0;overflow-wrap:anywhere}
 .dip input,#busca{width:100%;min-height:50px;border:2px solid #8a96b6;background:#fff;border-radius:14px;padding:8px 16px;max-width:440px}
-@media(max-width:760px),(max-aspect-ratio:1/1){body.pl #world{right:0;bottom:62%}.panel{width:100%;top:38%;border-radius:26px 26px 0 0;padding:24px 18px 34px}.panel>div{margin-block:0;max-width:680px;margin-inline:auto}.ph .bar{max-width:none}.duel{width:auto;left:112px;right:12px;top:10px;padding:0;gap:8px}.duel>div{padding:6px 10px;font-size:15px;line-height:1.2}.duel .bs{flex:1}.hs svg{width:22px;height:22px}.ph:has(+.duel) .bar{display:none}.tb{gap:6px}.tb button{padding:8px 10px;font-size:15px;white-space:nowrap}.me{padding:8px 12px 10px;font-size:15px}.me span{font-size:13px}}
+@media(max-width:760px),(max-aspect-ratio:1/1){body.pl #world{right:0;bottom:62%}.panel{width:100%;top:38%;border-radius:26px 26px 0 0;padding:24px 18px 34px}.panel>div{margin-block:0;max-width:680px;margin-inline:auto}.ph .bar{max-width:none}.duel{width:auto;left:112px;right:12px;top:10px;padding:0;gap:8px}.duel>div{padding:6px 10px;font-size:15px;line-height:1.2}.duel .bs{flex:1}.hs svg{width:22px;height:22px}.ph:has(+.duel) .bar{display:none}.tb{gap:6px}.tb button{padding:8px 10px;font-size:15px;white-space:nowrap}.me{padding:8px 12px 10px;font-size:15px}.me b{overflow-wrap:anywhere}.me span{font-size:13px}}
 @media(max-height:560px) and (min-width:761px){.panel{padding-top:24px}}
 #album{position:fixed;inset:0;background:#fff;overflow-y:auto;padding:20px max(16px,5vw) 60px}
 .ah{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between}.ah h2{font-size:clamp(34px,6vw,50px)}
