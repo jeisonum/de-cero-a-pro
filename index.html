@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>De cero a pro</title>
+<meta name="description" content="Videojuego 3D para aprender desde cero cómo se crea una app con ayuda de la IA.">
+<meta property="og:title" content="De cero a pro">
+<meta property="og:description" content="Recorre la isla, vence a los bugs y arma tu propia app.">
+<meta name="claude:search" content="Videojuego educativo 3D en español para aprender desde cero cómo se hace una aplicación y cómo programar con IA: frontend, backend, API, MCP, agentes, prompts, tokens, SSL, dominio, hosting, UI, UX, Git, GitHub y seguridad. La persona recorre una isla con once niveles, colecciona conceptos en 3D, resuelve retos y vence a un jefe en cada examen. Cada jugador arma además su propia página de negocio, con vista previa y pedido listo para la IA. Curso tipo Duolingo con mapa de aventura, álbum, glosario y diploma simbólico.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1d2543;--mut:#55607f;--line:#d9deea;--soft:#f3f5fa;--red:#d53a22;--redd:#93230f;--yel:#ffc531;--ok:#11703a;--okb:#dff6e6;--no:#a92516;--nob:#fde6e2;--lv:#e8503a}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:#aee4f7;color:var(--ink);font:500 17px/1.5 Nunito,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:"Lilita One","Arial Black",sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}p{margin:0}b{font-weight:900}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;min-height:48px;border-radius:16px;font-weight:900}
+.go{background:var(--red);color:#fff;padding:12px 28px;box-shadow:0 5px 0 var(--redd);font-size:18px}.alt{background:#fff;padding:12px 22px;box-shadow:0 0 0 2px var(--line),0 6px 0 var(--line)}
+.go:hover{background:#c13018}.go:active,.alt:active{transform:translateY(4px);box-shadow:0 1px 0 var(--redd)}.alt:active{box-shadow:0 0 0 2px var(--line)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--ink)!important}h2:focus{outline:0;box-shadow:none!important}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#world{position:fixed;inset:0;background:linear-gradient(#aee4f7,#d9f3fb)}#world canvas{display:block;width:100%;height:100%}
+#title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(24px,6vh,64px) 16px clamp(24px,5vh,48px);text-align:center;pointer-events:none}#title>*{pointer-events:auto}
+#title h1{font-size:clamp(56px,11vw,118px);line-height:.92;color:#fff;-webkit-text-stroke:clamp(8px,1.4vw,14px) var(--ink);paint-order:stroke fill;filter:drop-shadow(0 8px 0 var(--ink))}
+#title p{font-weight:900;font-size:17px;line-height:1.35;max-width:46ch}
+.menu{background:#fff;border-radius:26px;padding:16px 20px 22px;display:grid;gap:12px;justify-items:center;width:min(540px,100%);box-shadow:0 8px 0 #1d254326}
+.sw{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center}.sw div{display:flex;gap:8px;align-items:center}
+.sw button{width:44px;min-height:44px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px var(--line)}.sw [aria-pressed=true]{box-shadow:0 0 0 4px var(--ink)}
+</style></head><body>
+<div id="world"></div>
+<main id="title"><h1>De cero a pro</h1>
+<div class="menu"><p>Aprende a crear apps con IA recorriendo la isla y venciendo a los bugs. Elige tu personaje:</p><div class="sw" id="sw"></div><button class="go" id="play0" data-a="start" disabled>Cargando la isla…</button><button class="calm" data-a="gfx" id="gf">Gráficos: automáticos</button></div></main>
+
+<style>
+#hud{position:fixed;inset:0;pointer-events:none}#hud>*{pointer-events:auto}
+.tb{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:10px;align-items:center;pointer-events:none!important}.tb>*{pointer-events:auto}
+.me{background:#fff;border-radius:18px;padding:8px 16px 10px;flex:0 1 290px;line-height:1.25;box-shadow:0 4px 0 #1d254326}.me span{font-size:14px;color:var(--mut);font-weight:700}
+.bar{height:12px;border-radius:9px;background:#e4e8f1;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;border-radius:9px;background:var(--yel);box-shadow:inset 0 -4px #e0a020;transition:width .5s}
+.tb button{flex:none;background:#fff;padding:8px 16px;box-shadow:0 4px 0 #1d254326}.sp{flex:1}
+#pins{pointer-events:none!important}.pin{position:absolute;left:0;top:0;width:46px;min-height:46px;height:46px;border-radius:50%;background:#fff;border:4px solid var(--ink);font:20px/1 "Lilita One",sans-serif;pointer-events:auto;padding:0;visibility:hidden}
+.pin.ya{background:var(--yel)}.pin.lk{background:#dfe3ec;color:#5b6480;border-color:#8790a8}.pin.se{background:var(--red);color:#fff;border-color:#fff;box-shadow:0 0 0 4px var(--ink)}
+.dock{position:absolute;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(620px,100% - 24px);background:#fff;border-radius:26px;padding:16px;display:grid;grid-template-columns:48px 1fr 48px;gap:12px;align-items:center;text-align:center;box-shadow:0 8px 0 #1d254326}
+.dock h2{font-size:clamp(23px,4vw,30px)}.dock p{font-size:16px;color:var(--mut)}.dock .st{color:var(--mut);font-weight:900;font-size:15px}.nav{background:var(--soft);font-size:22px;padding:0}.nav:disabled{opacity:.35;cursor:default}
+.dock .go{margin-top:12px;min-width:170px}.dock .ld{margin-top:12px;font-weight:900;display:block;padding:10px}
+.stars{display:inline-flex;gap:3px;vertical-align:-3px}.stars svg{width:20px;height:20px}
+</style>
+<main id="hud" hidden><div id="pins"></div>
+<div class="tb"><div class="me"><b id="rank"></b><br><span id="pts"></span><div class="bar"><i id="xp"></i></div></div><div class="sp"></div><button data-a="myapp" id="mya" hidden>Mi app</button><button data-a="album">Álbum</button><button data-a="mute" id="mute"></button></div>
+<section class="dock" id="dock" aria-live="polite"></section></main>
+
+<style>
+#play{position:fixed;inset:0;pointer-events:none}#play>*{pointer-events:auto}
+.ph{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:14px;padding:10px 14px;pointer-events:none!important}.ph>*{pointer-events:auto}.ph button{background:#fff;padding:8px 18px;box-shadow:0 4px 0 #1d254326}.ph .bar{flex:1;max-width:460px;margin:0;height:16px;border:3px solid #fff;background:#ffffff8c}
+.panel{position:absolute;right:0;top:0;bottom:0;width:min(54%,680px);background:#fff;overflow-y:auto;padding:84px clamp(20px,3.4vw,48px) 40px;display:flex;flex-direction:column}
+.panel>div{margin-block:auto;width:100%}.panel>div>*+*{margin-top:16px}
+body.pl #world{right:min(54%,680px)}
+.ph .bar{max-width:calc(100% - min(54%,680px) - 170px)}
+.duel{position:absolute;left:0;top:72px;width:calc(100% - min(54%,680px));padding:0 18px;display:flex;justify-content:space-between;gap:16px;align-items:start;pointer-events:none!important}
+.duel>div{background:#fff;border-radius:16px;padding:8px 14px;font-weight:900;box-shadow:0 4px 0 #1d254326}.duel .bs{flex:0 1 220px}.duel .bs .bar i{background:var(--red);box-shadow:inset 0 -4px var(--redd)}.hs{display:flex;gap:4px}.hs svg{width:26px;height:26px}
+.kick{color:var(--mut);font-weight:900}.panel h2{font-size:clamp(28px,3.6vw,40px)}.panel h3{font-size:20px}
+.say{background:var(--soft);border-radius:22px;padding:20px 22px;font-size:19px;position:relative}.say b{display:block;color:var(--mut);font-size:15px}
+.duo{display:grid;gap:12px}.duo div{padding:18px 20px;border-radius:20px;background:var(--soft)}.duo div:first-child{background:#ffe9ad}.duo h3{margin-bottom:6px}
+.act{display:flex;flex-wrap:wrap;gap:14px;padding-bottom:6px}
+.ops{display:grid;gap:12px}.ops button{background:#fff;box-shadow:0 0 0 2px var(--line),0 6px 0 var(--line);padding:13px 18px;text-align:left;font-weight:700}.ops button:hover:not(:disabled){box-shadow:0 0 0 2px #8a96b6,0 6px 0 #8a96b6}.ops button:disabled{cursor:default}
+.ops .ok{background:var(--okb);box-shadow:0 0 0 2px var(--ok),0 6px 0 var(--ok)!important}.ops .no{background:var(--nob);box-shadow:0 0 0 2px var(--no),0 6px 0 var(--no)!important}
+.ops.dos{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.ops.dos button{text-align:center;font-weight:900}
+.fb{padding:14px 18px;border-radius:18px;background:var(--okb)}.fb.mal{background:var(--nob)}.fb>b{color:var(--ok);font-size:19px}.fb.mal>b{color:var(--no)}
+.item{background:var(--ink);color:#fff;border-radius:22px;padding:26px 22px;text-align:center;font-size:21px;font-weight:900;line-height:1.3}
+.pr{background:var(--soft);border-radius:16px;padding:16px 18px;overflow-wrap:anywhere;font-size:16px}
+.fon{width:min(290px,100%);margin-inline:auto;border:10px solid var(--ink);border-radius:34px;padding:18px 14px;display:grid;gap:12px}.fon button{width:100%;border:2px dashed #aab3c9;padding:8px;background:none;font-weight:700}.fon button:hover:not(:disabled){border-color:var(--red)}
+.f0{font-size:13px;color:#c5cad6!important}.f0.fx{font-size:25px;font-weight:900;color:var(--ink)!important}.f1{font-size:13px;width:84px!important;min-height:44px}.f1.fx{font-size:18px;width:100%!important;min-height:54px;background:var(--red)!important;color:#fff!important;font-weight:900}.fon .fx{border-color:transparent}.f2.fx,.f3.fx{background:var(--soft)}
+.bug{border:4px solid var(--ink);border-radius:22px;padding:18px 20px;display:grid;gap:10px}.bug h3{font-size:25px}
+.ops .on,.tabs .on{background:#fff3cf;box-shadow:0 0 0 3px var(--ink),0 6px 0 var(--ink)!important}
+.ck::before{content:"";display:inline-block;width:20px;height:20px;border:3px solid var(--ink);border-radius:6px;margin-right:12px;vertical-align:-4px;background:#fff}.ck.on::before{background:var(--ink);box-shadow:inset 0 0 0 3px #fff}
+.lb{display:block;font-weight:900}.tx{width:100%;min-height:50px;border:2px solid #8a96b6;background:#fff;border-radius:14px;padding:8px 16px;font-size:17px}
+.go:disabled{background:#dfe3ec;color:#55607f;box-shadow:none;cursor:default}
+.mono,.code code{font-family:ui-monospace,Menlo,Consolas,monospace}.item small{font-size:16px;color:#ffb9ab}
+.cnt{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:19px}.cnt b{font:28px "Lilita One",sans-serif}.huge{width:100%;min-height:86px;font:30px "Lilita One",sans-serif;touch-action:manipulation}
+.calm{background:none;color:var(--mut);text-decoration:underline;padding:6px 0}
+.code{background:var(--ink);border-radius:18px;padding:10px;display:grid;gap:4px}.code button{background:none;color:#fff;text-align:left;border-radius:10px;padding:8px 12px;display:flex;gap:14px;font-weight:500}.code button:hover:not(:disabled){background:#33406a}.code i{font-style:normal;color:#a9b4d6}.code code{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}.code .no{background:#7c2417}.code .ok{background:#11603a}
+.tl button{min-height:44px;padding:9px 16px}.tabs{display:flex;flex-wrap:wrap;gap:12px 10px}.tabs button{background:#fff;box-shadow:0 0 0 2px var(--line);padding:6px 14px;min-height:44px;font-size:15px}.tabs .on{box-shadow:0 0 0 3px var(--ink)!important}
+.sm{font-size:17px;padding:14px 18px}#cv2{display:block;margin-inline:auto;border:8px solid var(--ink);border-radius:26px}
+.chat{display:grid;gap:8px;padding:14px;background:var(--soft);border-radius:18px}.chat p{padding:9px 14px;border-radius:16px;max-width:88%;width:fit-content}.bot{background:#fff}.yo{background:var(--ink);color:#fff;justify-self:end}.qs{display:flex;flex-wrap:wrap;gap:8px}.qs button{background:#fff;min-height:44px;padding:6px 14px;font-size:15px;box-shadow:0 0 0 2px var(--line)}
+.live{width:min(390px,100%);margin-inline:auto;border:10px solid var(--ink);border-radius:36px;overflow:hidden;background:#fff}.live .url{margin:12px;padding:8px 16px;border-radius:20px;background:var(--soft);font-size:15px;font-weight:700;overflow-wrap:anywhere}.live .bad{color:var(--no)}.live header{background:var(--c);color:#fff;text-align:center;padding:26px 16px}.live header strong{display:block;font:34px/1.1 var(--f);overflow-wrap:anywhere}
+.lb0,.lf{padding:14px;display:grid;gap:12px}.lb0>div{display:grid;gap:10px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.pi{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center;background:var(--soft);border-radius:var(--r);padding:10px}.g2 .pi{grid-template-columns:1fr;text-align:center;justify-items:center}.pi img,.pi>i{width:64px;height:64px;border-radius:14px}.pi>i{background:var(--yel)}.pi b,.pi span{display:block}.pi span{color:var(--c);font-weight:900}.pb{display:flex;gap:4px}.ad{background:var(--c);color:#fff;min-width:48px;border-radius:var(--r)}.hv{background:none;width:44px;padding:9px}
+.lb1{background:var(--c);color:#fff;border-radius:var(--r);min-height:54px;font-size:18px}.lb1:disabled{background:#dfe3ec;color:#55607f}.lb2{background:var(--soft)}.tt{display:flex;justify-content:space-between;font-size:20px}.live .chat{border-radius:0}#derr{color:var(--no);font-weight:700}
+.big{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.big .stars svg{width:54px;height:54px}.big b{font-size:22px}
+.dip{border:4px solid var(--yel);border-radius:22px;padding:22px;text-align:center}.dip strong{display:block;font:clamp(28px,5vw,42px)/1.1 "Lilita One",sans-serif;margin:8px 0;overflow-wrap:anywhere}
+.dip input,#busca{width:100%;min-height:50px;border:2px solid #8a96b6;background:#fff;border-radius:14px;padding:8px 16px;max-width:440px}
+@media(max-width:760px),(max-aspect-ratio:1/1){body.pl #world{right:0;bottom:62%}.panel{width:100%;top:38%;border-radius:26px 26px 0 0;padding:24px 18px 34px}.panel>div{margin-block:0;max-width:680px;margin-inline:auto}.ph .bar{max-width:none}.duel{width:auto;left:112px;right:12px;top:10px;padding:0;gap:8px}.duel>div{padding:6px 10px;font-size:15px;line-height:1.2}.duel .bs{flex:1}.hs svg{width:22px;height:22px}.ph:has(+.duel) .bar{display:none}.tb{gap:6px}.tb button{padding:8px 10px;font-size:15px;white-space:nowrap}.me{padding:8px 12px 10px;font-size:15px}.me span{font-size:13px}}
+@media(max-height:560px) and (min-width:761px){.panel{padding-top:24px}}
+#album{position:fixed;inset:0;background:#fff;overflow-y:auto;padding:20px max(16px,5vw) 60px}
+.ah{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between}.ah h2{font-size:clamp(34px,6vw,50px)}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:18px;margin-top:22px}
+.co{border-radius:22px;background:var(--soft);padding:14px 18px 18px;text-align:left;display:flex;flex-direction:column;font-weight:500;line-height:1.4}.co canvas{width:130px;height:130px;align-self:center}.co h3{font-size:21px;margin:4px 0 6px}.co em{font-style:normal;font-weight:900;font-size:14px;color:var(--mut);margin-top:auto;padding-top:8px}
+button.co,.co.si{background:#fff3cf}button.co:hover{background:#ffe9ad}div.co:not(.si) canvas{filter:grayscale(1) opacity(.35)}
+#toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:900;border-radius:16px;padding:12px 22px;max-width:92vw;text-align:center}
+</style>
+<main id="play" hidden></main>
+<main id="album" hidden><div class="ah"><div><h2 tabindex="-1">Tu álbum</h2><p id="cu"></p></div><button class="go" data-a="map">Volver a la isla</button></div>
+<label for="busca" style="display:block;margin:18px 0 6px;font-weight:900">Busca un término</label><input id="busca" type="search" placeholder="Por ejemplo: MCP" autocomplete="off"><div id="dic" class="gr"></div><h2 style="margin-top:44px;font-size:34px">Bugs capturados</h2><div id="bugs" class="gr"></div>
+<p style="margin-top:36px;color:var(--mut)">Tu avance se guarda solo en este navegador.</p><button class="alt" style="margin-top:12px" data-a="reset" id="reset">Empezar de nuevo</button></main>
+<div id="toast" role="status" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="data.js"></script><script src="models.js"></script><script src="fx.js"></script><script src="world.js"></script><script src="app.js"></script><script src="game.js"></script>
+</body></html>
